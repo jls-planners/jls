@@ -51,6 +51,7 @@ def logo_set():
     share_image(full)
 
 
+
 def font(size, weight):
     f = ImageFont.truetype(str(BRAND / 'fonts' / 'Manrope-Variable.ttf'), size)
     f.set_variation_by_axes([weight])
@@ -70,28 +71,25 @@ def wrap(draw, text, f, width):
 
 
 def share_image(logo):
-    """1200x630 link preview: the engineer's photo as the background, him on the right,
-    fading on the left into the site's cream background under the logo, services and phone.
+    """1200x630 link preview: the engineer's portrait on the right, fading on its left edge
+    into the site's cream background under the logo, services and phone.
     Text uses the site's own colours (src/styles/global.css)."""
     W, H = 1200, 630
     INK = (20, 20, 20)
     WHITE = (255, 255, 255)
 
-    photo = Image.open(BRAND / 'jagadeeshwar-original.png').convert('RGBA')
-    photo = photo.resize((W, round(photo.height * W / photo.width)), Image.LANCZOS)
-    og = photo.crop((0, 0, W, H))
-
-    # Cream behind the text, easing into the photo over a long smootherstep ramp.
-    # The ramp's far edge bows into an arc (reaching furthest at mid-height) so there
-    # is no straight seam, and it dies out before it reaches him.
-    xs = np.arange(W)[None, :]
-    ys = ((np.arange(H)[:, None] - H / 2) / (H / 2)) ** 2
-    solid, clear = 440 - 80 * ys, 960 - 140 * ys
-    ramp = np.clip((clear - xs) / (clear - solid), 0, 1)
+    # Portrait on the right: head and chest crop, its left edge eased into the cream.
+    photo = Image.open(BRAND / 'jagadeeshwar-portrait.jpg').convert('RGBA')
+    photo = photo.crop((60, 150, 1274, 1650))
+    photo = photo.resize((round(photo.width * H / photo.height), H), Image.LANCZOS)
+    og = Image.new('RGBA', (W, H), BG)
+    px = W - photo.width
+    fw = 180
+    ramp = np.clip(np.arange(photo.width) / fw, 0, 1)
     ramp = ramp ** 3 * (ramp * (ramp * 6 - 15) + 10)
-    fade = Image.new('RGBA', (W, H), BG)
-    fade.putalpha(Image.fromarray((ramp * 255).astype(np.uint8)))
-    og.alpha_composite(fade)
+    mask = np.tile((ramp * 255).astype(np.uint8), (H, 1))
+    photo.putalpha(Image.fromarray(mask))
+    og.alpha_composite(photo, (px, 0))
 
     d = ImageDraw.Draw(og)
     d.rectangle((0, H - 12, W, H), fill=ORANGE)
@@ -131,13 +129,16 @@ def share_image(logo):
 
 
 def engineer_photos():
-    """Wide portrait for the hero card cover and a square face crop for avatars."""
-    im = Image.open(BRAND / 'jagadeeshwar-original.png').convert('RGB')
-    cover = im.crop((1300, 0, 2752, 1100))
+    """Hero card cover (square head and shoulders) and a square face crop for avatars,
+    both from the studio portrait in brand/."""
+    im = Image.open(BRAND / 'jagadeeshwar-portrait.jpg').convert('RGB')
+    # Square head and shoulders crop: room above the head, the vest visible below.
+    cover = im.crop((0, 40, 1334, 1374))
     cover.thumbnail((1200, 1200), Image.LANCZOS)
-    cover.save(IMAGES / 'engineer-cover.jpg', quality=82, optimize=True, progressive=True)
-    cover.save(IMAGES / 'engineer-cover.webp', quality=80)
-    im.crop((1704, 120, 2404, 820)).resize((320, 320), Image.LANCZOS).save(IMAGES / 'engineer.jpg', quality=85, optimize=True)
+    cover.save(IMAGES / 'engineer-cover.jpg', quality=84, optimize=True, progressive=True)
+    cover.save(IMAGES / 'engineer-cover.webp', quality=82)
+    im.crop((310, 190, 1070, 950)).resize((320, 320), Image.LANCZOS).save(IMAGES / 'engineer.jpg', quality=86, optimize=True)
+    return cover.size
 
 
 if __name__ == '__main__':

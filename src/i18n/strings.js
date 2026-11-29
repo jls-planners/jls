@@ -5,7 +5,7 @@
 const en = {
   meta: {
     title: 'Er. Gorantala Jagadeeshwar | GWMC and KUDA Licensed Technical Person, Hanumakonda',
-    description: 'Building permissions, LRS and BRS plans, layout plans, demarcation and land surveys in Hanumakonda and Warangal by Er. Gorantala Jagadeeshwar, GWMC and KUDA Licensed Technical Person. Call or WhatsApp 99596 88558.',
+    description: 'Municipal and GP permission plans, DTCP layouts, LRS and BRS, DGPS land surveys, Vastu and structural design, 3D elevations and estimates in Hanumakonda and Warangal by Er. Gorantala Jagadeeshwar, GWMC and KUDA Licensed Technical Person. Call or WhatsApp 99596 88558.',
     privacy: 'Privacy policy | JLS Planners & Constructions',
     terms: 'Terms | JLS Planners & Constructions',
     notFound: 'Page not found | JLS Planners & Constructions',
@@ -72,7 +72,7 @@ const en = {
   services: {
     eyebrow: 'Services',
     title: 'Every plan and survey your property needs',
-    sub: 'From an empty plot to a registered sale or a finished house, each step has a drawing behind it. We prepare all of them.',
+    sub: 'From an empty plot to a finished house, a function hall or a farm, every step needs a plan, a survey or a permission. We handle all of it, and help while you build.',
     show: 'Show {n} services', hide: 'Hide services',
     ask: 'Ask on WhatsApp', askAbout: 'about {service}',
   },
@@ -181,7 +181,7 @@ const en = {
 const te = {
   meta: {
     title: 'Er. గోరంటాల జగదీశ్వర్ | GWMC, KUDA లైసెన్స్డ్ ఇంజనీర్, హనుమకొండ',
-    description: 'హనుమకొండ, వరంగల్‌లో బిల్డింగ్ పర్మిషన్, LRS, BRS ప్లాన్స్, లేఅవుట్, డీమార్కేషన్, ల్యాండ్ సర్వే. GWMC, KUDA లైసెన్స్డ్ ఇంజనీర్ Er. గోరంటాల జగదీశ్వర్. కాల్ లేదా WhatsApp: 99596 88558.',
+    description: 'హనుమకొండ, వరంగల్‌లో మున్సిపల్, GP పర్మిషన్ ప్లాన్స్, DTCP లేఅవుట్స్, LRS, BRS, DGPS ల్యాండ్ సర్వే, వాస్తు, స్ట్రక్చరల్ డిజైన్, 3D ఎలివేషన్స్. GWMC, KUDA లైసెన్స్డ్ ఇంజనీర్ Er. గోరంటాల జగదీశ్వర్. కాల్ లేదా WhatsApp: 99596 88558.',
     privacy: 'ప్రైవసీ పాలసీ | JLS ప్లానర్స్ & కన్‌స్ట్రక్షన్స్',
     terms: 'టర్మ్స్ | JLS ప్లానర్స్ & కన్‌స్ట్రక్షన్స్',
     notFound: 'పేజ్ దొరకలేదు | JLS ప్లానర్స్ & కన్‌స్ట్రక్షన్స్',
@@ -248,7 +248,7 @@ const te = {
   services: {
     eyebrow: 'సర్వీసెస్',
     title: 'మీ ప్రాపర్టీకి కావాల్సిన ప్రతి ప్లాన్, ప్రతి సర్వే',
-    sub: 'ఖాళీ ప్లాట్ అయినా, రిజిస్ట్రేషన్ అయినా, ఇల్లు కట్టడమైనా, ప్రతి స్టెప్‌కి ఒక డ్రాయింగ్ కావాలి. అవన్నీ మేమే రెడీ చేస్తాం.',
+    sub: 'ఖాళీ ప్లాట్ నుంచి ఇల్లు, ఫంక్షన్ హాల్, ఫామ్ వరకు, ప్రతి స్టెప్‌కి ఒక ప్లాన్, సర్వే లేదా పర్మిషన్ కావాలి. అవన్నీ మేమే చూసుకుంటాం, కట్టేటప్పుడు కూడా మీ వెంటే ఉంటాం.',
     show: '{n} సర్వీసెస్ చూడండి', hide: 'క్లోజ్ చేయండి',
     ask: 'WhatsApp లో అడగండి', askAbout: '{service} గురించి',
   },

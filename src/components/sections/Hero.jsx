@@ -11,7 +11,7 @@ function EngineerCard() {
         {ENGINEER.cover ? (
           <picture>
             {ENGINEER.coverWebp && <source srcSet={ENGINEER.coverWebp} type="image/webp" />}
-            <img src={ENGINEER.cover} alt={t('hero.portrait', { name: ENGINEER.name })} width="1200" height="909" fetchpriority="high" />
+            <img src={ENGINEER.cover} alt={t('hero.portrait', { name: ENGINEER.name })} width="1200" height="1200" fetchpriority="high" />
           </picture>
         ) : (
           <PlanDrawing />

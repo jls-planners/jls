@@ -55,13 +55,13 @@ export const SERVICE_GROUPS = [
     icon: 'Stamp',
     illus: 'approvals',
     title: 'Approvals and regularisation',
-    text: 'Plans that need sanction from GWMC, KUDA or the Gram Panchayat.',
-    four: true,
+    text: 'Plans that need sanction from GWMC, KUDA, DTCP or the Gram Panchayat.',
     items: [
-      { icon: 'Buildings', title: 'Building permissions', wa: 'precheck', text: 'Sanction plans for new houses, apartments and commercial buildings, drawn to current building rules.' },
+      { icon: 'Buildings', title: 'Municipal permission plans', wa: 'precheck', text: 'Building permission plans for houses, apartments and commercial buildings, drawn to current municipal rules.' },
+      { icon: 'TreeEvergreen', title: 'GP permission plans', wa: 'permission', text: 'Permission plans for plots under Gram Panchayat limits around Warangal.' },
+      { icon: 'MapTrifold', title: 'DTCP approved layout plans', wa: 'layout', text: 'Layout plans prepared for DTCP approval, with plots, roads and open spaces as the rules require.' },
       { icon: 'MapPinArea', title: 'LRS plans', wa: 'lrs', text: 'Layout Regularisation Scheme plans to bring plots in unapproved layouts on record.' },
       { icon: 'HouseLine', title: 'BRS plans', wa: 'brs', text: 'Building Regularisation Scheme plans for structures built without or beyond permission.' },
-      { icon: 'TreeEvergreen', title: 'GP plans', wa: 'permission', text: 'Building plans for plots under Gram Panchayat limits around Warangal.' },
     ],
   },
   {
@@ -70,6 +70,8 @@ export const SERVICE_GROUPS = [
     title: 'Land survey',
     text: 'Know exactly what you own before you buy, build or settle a boundary.',
     items: [
+      { icon: 'Ruler', title: 'Surveying and plotting', wa: 'survey', text: 'Site survey of your land and plotting it into plots, marked on the ground.' },
+      { icon: 'GpsFix', title: 'Digital land survey (DGPS)', wa: 'survey', text: 'Digital survey with DGPS equipment for exact coordinates of your land and layout.' },
       { icon: 'FlagBanner', title: 'Demarcations', wa: 'survey', text: 'Plot corners and boundaries marked on the ground from your documents.' },
       { icon: 'Footprints', title: 'Enjoyment survey', wa: 'survey', text: 'Measures the land as it is actually held and compares it with the deed.' },
       { icon: 'Scroll', title: 'Revenue survey', wa: 'survey', text: 'Survey sketches matched to revenue records and survey numbers.' },
@@ -78,12 +80,39 @@ export const SERVICE_GROUPS = [
   {
     icon: 'Blueprint',
     illus: 'planning',
-    title: 'Planning and drawings',
+    title: 'Planning, design and drawings',
     text: 'Drawings for selling, dividing land, or building on it.',
     items: [
+      { icon: 'Compass', title: '100% Vastu plans', wa: 'consult', text: 'House plans laid out fully to Vastu, room by room.' },
+      { icon: 'Columns', title: 'Structural designing', wa: 'consult', text: 'Structural design of columns, beams, footings and slabs so the building stands safe.' },
+      { icon: 'Cube', title: '3D interiors and 3D elevations', wa: 'consult', text: 'See the front elevation and interiors in 3D before construction starts.' },
       { icon: 'GridFour', title: 'Layout plans', wa: 'layout', text: 'Plot division, roads and open spaces planned for layout approval.' },
       { icon: 'FileText', title: 'Registration plans', wa: 'registration', text: 'Plot and building sketches for sale deed registration.' },
       { icon: 'HardHat', title: 'Construction plans', wa: 'layout', text: 'Working drawings your builder and mason can follow on site.' },
+    ],
+  },
+  {
+    icon: 'Toolbox',
+    title: 'Construction support',
+    text: 'Help from the first estimate until your building is ready.',
+    items: [
+      { icon: 'Calculator', title: 'Estimations and costing', wa: 'support', text: 'Material and cost estimates before you start, so the budget is clear.' },
+      { icon: 'Kanban', title: 'Project management', wa: 'support', text: 'Site supervision and coordination of the construction work.' },
+      { icon: 'Truck', title: 'Building material contractor', wa: 'support', text: 'Supply of building materials for your construction.' },
+      { icon: 'HandCoins', title: 'Loan estimate', wa: 'support', text: 'Estimates prepared for your bank home loan application.' },
+      { icon: 'Files', title: 'All types of documentation works', wa: 'support', text: 'Property and approval paperwork handled for you.' },
+    ],
+  },
+  {
+    icon: 'Factory',
+    title: 'Commercial and farm projects',
+    text: 'Plans and permissions for business and farm buildings.',
+    items: [
+      { icon: 'Confetti', title: 'Function halls', wa: 'project', text: 'Plans and permissions for function halls and marriage halls.' },
+      { icon: 'Grains', title: 'Rice mills', wa: 'project', text: 'Plans and permissions for rice mill buildings.' },
+      { icon: 'GasPump', title: 'Petrol pumps', wa: 'project', text: 'Site plans and permission drawings for petrol pump outlets.' },
+      { icon: 'Cow', title: 'Dairy farms', wa: 'project', text: 'Plans for dairy farm sheds and buildings.' },
+      { icon: 'Egg', title: 'Poultry farms', wa: 'project', text: 'Plans for poultry farm sheds and buildings.' },
     ],
   },
 ];
@@ -112,8 +141,12 @@ export const PRECHECK = {
 };
 
 export const SERVICE_OPTIONS = [
-  'Building permission plot check', 'Building permission', 'LRS plan', 'BRS plan', 'Registration plan', 'GP plan', 'Layout plan',
-  'Demarcation', 'Enjoyment survey', 'Revenue survey', 'Construction plan', 'Not sure yet',
+  'Building permission plot check', 'Municipal permission plan', 'GP permission plan', 'DTCP layout plan', 'LRS plan', 'BRS plan',
+  'Surveying and plotting', 'DGPS land survey', 'Demarcation', 'Enjoyment survey', 'Revenue survey',
+  'Vastu plan', 'Structural design', '3D interiors or elevation', 'Layout plan', 'Registration plan', 'Construction plan',
+  'Estimation and costing', 'Project management', 'Building materials', 'Loan estimate', 'Documentation',
+  'Function hall', 'Rice mill', 'Petrol pump', 'Dairy farm', 'Poultry farm',
+  'Not sure yet',
 ];
 
 export const STEPS = [
@@ -246,6 +279,20 @@ export const WA_TEMPLATES = [
     icon: 'GridFour',
     en: 'Namaskaram sir, I need a [layout plan / construction plan] for my land at [location]. Can we discuss the details?',
     te: 'నమస్తే సార్, [ఏరియా] లో నా ల్యాండ్‌కి [లేఅవుట్ ప్లాన్ / కన్‌స్ట్రక్షన్ ప్లాన్] కావాలి. డీటెయిల్స్ మాట్లాడదామా?',
+  },
+  {
+    id: 'support',
+    label: 'Construction support',
+    icon: 'Toolbox',
+    en: 'Namaskaram sir, I need help with [estimation / project management / building materials / loan estimate / documentation] for my [house / building] at [location]. Can we discuss?',
+    te: 'నమస్తే సార్, [ఏరియా] లో నా [ఇల్లు / బిల్డింగ్] కోసం [ఎస్టిమేషన్ / ప్రాజెక్ట్ మేనేజ్‌మెంట్ / బిల్డింగ్ మెటీరియల్ / లోన్ ఎస్టిమేట్ / డాక్యుమెంటేషన్] హెల్ప్ కావాలి. మాట్లాడదామా?',
+  },
+  {
+    id: 'project',
+    label: 'Commercial or farm project',
+    icon: 'Factory',
+    en: 'Namaskaram sir, I am planning a [function hall / rice mill / petrol pump / dairy farm / poultry farm] at [location]. I need plans and permissions. Can we discuss?',
+    te: 'నమస్తే సార్, [ఏరియా] లో [ఫంక్షన్ హాల్ / రైస్ మిల్ / పెట్రోల్ బంక్ / డెయిరీ ఫామ్ / పౌల్ట్రీ ఫామ్] పెట్టాలనుకుంటున్నాను. ప్లాన్స్, పర్మిషన్స్ కావాలి. మాట్లాడదామా?',
   },
   {
     id: 'quote',
