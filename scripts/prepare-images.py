@@ -24,19 +24,21 @@ LINE = (230, 225, 217)
 
 
 def logo_set():
-    """Cut the logo out of its checkered background and build the logo, mark, icons and share image."""
-    im = np.asarray(Image.open(BRAND / 'logo-reference.png').convert('RGB')).astype(float)
-    alpha = np.clip((232 - im.min(axis=2)) / (232 - 20), 0, 1)
-    alpha[alpha < 0.06] = 0
-    safe = np.where(alpha > 0, alpha, 1)[..., None]
-    rgb = np.clip((im - (1 - alpha[..., None]) * 255) / safe, 0, 255)
-    img = Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8))
+    """Build the logo, mark, icons and share image from the new RGBA logo file."""
+    img = Image.open(ROOT / 'Jls logo.png').convert('RGBA')
+    # Clean near-invisible fringe pixels (alpha ≤ 4) left over from the original export.
+    arr = np.asarray(img).copy()
+    arr[arr[:, :, 3] <= 4, 3] = 0
+    img = Image.fromarray(arr)
 
+    # Full logo (JLS monogram + buildings + swoosh + "Planners & Constructions" text).
     full = img.crop(img.getbbox())
     full.thumbnail((900, 900), Image.LANCZOS)
     full.save(IMAGES / 'jls-logo.png', optimize=True)
 
-    mark = img.crop((0, 0, img.width, 545))
+    # Mark: just the JLS monogram, buildings, and swoosh — no text.
+    # The "Planners & Constructions" text starts at y ≈ 653; cut just above.
+    mark = img.crop((0, 0, img.width, 648))
     mark = mark.crop(mark.getbbox())
     mark.thumbnail((600, 600), Image.LANCZOS)
     mark.save(IMAGES / 'jls-mark.png', optimize=True)
